@@ -107,7 +107,7 @@
   .code-head{display:flex;align-items:center;gap:7px;padding:13px 16px;border-bottom:1px solid var(--line);background:rgba(0,0,0,.2)}
   .dot{width:11px;height:11px;border-radius:50%}
   .code-head span{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--txt-faint);margin-left:10px}
-  .code-body{padding:20px;font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.85}
+  .code-body{padding:20px;font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.85;overflow-x:auto}
   .code-body .k{color:var(--accent-2)}
   .code-body .s{color:var(--accent)}
   .code-body .c{color:var(--txt-faint)}
@@ -122,6 +122,7 @@
 
   /* CARDS */
   .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+  .cards-4{grid-template-columns:repeat(2,1fr)}
   .card{
     border:1px solid var(--line);border-radius:var(--radius);padding:28px;
     background:linear-gradient(170deg,var(--panel),var(--bg-2));
@@ -132,7 +133,7 @@
   .card:hover::before{opacity:1}
   .card .ico{width:46px;height:46px;border-radius:11px;background:rgba(56,224,200,.1);display:flex;align-items:center;justify-content:center;margin-bottom:18px;color:var(--accent)}
   .card p{color:var(--txt-dim);font-size:14.5px}
-  .card .tag{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--txt-faint);letter-spacing:1px;text-transform:uppercase;margin-bottom:14px;display:block}
+  .card .tag,.card .tier-label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--txt-faint);letter-spacing:1px;text-transform:uppercase;margin-bottom:14px;display:block}
   .card ul{list-style:none;margin-top:16px;display:flex;flex-direction:column;gap:9px}
   .card ul li{font-size:13.5px;color:var(--txt-dim);padding-left:20px;position:relative}
   .card ul li::before{content:"▸";position:absolute;left:0;color:var(--accent)}
@@ -176,6 +177,32 @@
   .facts li b{display:block;font-size:14.5px;color:var(--txt);font-weight:600}
   .facts li span{font-size:13.5px;color:var(--txt-dim)}
 
+  /* BLOG */
+  .blog-list{display:flex;flex-direction:column;gap:18px;margin-top:40px}
+  .post-card{display:grid;grid-template-columns:150px 1fr;gap:26px;border:1px solid var(--line);border-radius:var(--radius);padding:26px;background:linear-gradient(170deg,var(--panel),var(--bg-2));transition:.22s;cursor:pointer;align-items:center}
+  .post-card:hover{transform:translateY(-3px);border-color:var(--line-2)}
+  .post-card .pdate{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent)}
+  .post-card .pdate .big{display:block;font-family:'Space Grotesk',sans-serif;font-size:34px;font-weight:700;color:var(--txt);line-height:1;margin-top:4px}
+  .post-card h3{margin-bottom:6px}
+  .post-card p{color:var(--txt-dim);font-size:14px;margin:0}
+  .post-card .readmore{color:var(--accent);font-size:13px;font-weight:600;margin-top:12px;display:inline-flex;gap:6px}
+
+  .article{max-width:760px;margin:0 auto}
+  .back-link{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--txt-dim);cursor:pointer;display:inline-flex;align-items:center;gap:8px;margin-bottom:30px;transition:.18s}
+  .back-link:hover{color:var(--accent)}
+  .article .meta{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--txt-faint);display:flex;flex-wrap:wrap;gap:8px 16px;margin:18px 0 26px}
+  .article .meta b{color:var(--accent);font-weight:500}
+  .article h1{font-size:clamp(28px,4.2vw,44px);margin-bottom:6px}
+  .article h3{font-size:22px;margin-top:40px;margin-bottom:12px;color:var(--txt)}
+  .article p{color:#c5cfe3;font-size:16.5px;line-height:1.82;margin-bottom:20px}
+  .article p a{color:var(--accent);border-bottom:1px solid rgba(56,224,200,.35)}
+  .article p a:hover{border-color:var(--accent)}
+  .article code{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--accent);background:rgba(56,224,200,.08);padding:2px 6px;border-radius:5px}
+  .article em{color:var(--txt)}
+  .callout{border-left:3px solid var(--accent);background:rgba(56,224,200,.06);border-radius:0 12px 12px 0;padding:20px 24px;margin:30px 0;font-family:'Space Grotesk',sans-serif;font-size:19px;line-height:1.5;color:var(--txt)}
+  .article .post-tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
+  .article .code-card{margin:26px 0}
+
   /* CONTACT */
   .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
   form{display:flex;flex-direction:column;gap:16px}
@@ -204,8 +231,9 @@
 
   @media(max-width:860px){
     .hero-grid,.about-grid,.contact-grid,.prop-grid{grid-template-columns:1fr}
-    .cards{grid-template-columns:1fr}
+    .cards,.cards-4{grid-template-columns:1fr}
     .stat-row{grid-template-columns:1fr 1fr}
+    .post-card{grid-template-columns:1fr;gap:14px}
     .nav-links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--bg-2);border-bottom:1px solid var(--line);padding:14px 24px;gap:4px}
     .nav-links.open{display:flex}
     .nav-links a{padding:12px 14px}
@@ -230,6 +258,7 @@
     <button class="burger" onclick="document.getElementById('navlinks').classList.toggle('open')">≡</button>
     <nav class="nav-links" id="navlinks">
       <a data-route="home">Home</a>
+      <a data-route="blog">Blog</a>
       <a data-route="services">Services</a>
       <a data-route="sbir">SBIR</a>
       <a data-route="about">About</a>
@@ -270,7 +299,7 @@
           <div><span class="k">module</span> unified_pqc_core #(</div>
           <div>&nbsp;&nbsp;<span class="k">parameter</span> SEC_LEVEL = <span class="n">5</span>   <span class="c">// 1/3/5</span></div>
           <div>) (<span class="k">input</span> clk_<span class="n">100mhz</span>,</div>
-          <div>&nbsp;&nbsp;&nbsp;<span class="k">axi_stream</span>.slave eth_rx);</div>
+          <div>&nbsp;&nbsp;&nbsp;<span class="k">axi_stream</span>.slave axis_rx);</div>
           <div>&nbsp;</div>
           <div>&nbsp;&nbsp;<span class="s">ML_KEM</span>  kem  <span class="c">// FIPS 203</span></div>
           <div>&nbsp;&nbsp;<span class="s">ML_DSA</span>  dsa  <span class="c">// FIPS 204</span></div>
@@ -319,13 +348,108 @@
   </section>
 </div>
 
+<!-- ================= BLOG ================= -->
+<div class="view" id="blog">
+  <!-- BLOG INDEX -->
+  <section id="blog-index">
+    <div class="eyebrow">Engineering Notes</div>
+    <h2>The K-Fam Journal</h2>
+    <p class="lead">Field notes from the bench — post-quantum cryptography, FPGA design, and the engineering decisions behind the work.</p>
+    <div class="blog-list">
+      <!-- Add future posts above this one -->
+      <article class="post-card" data-post="unified-core">
+        <div class="pdate">DEC<span class="big">07</span>2026</div>
+        <div>
+          <h3>One Datapath, Two Lattices: Inside the Unified Arithmetic Core</h3>
+          <p>Why we built a single arithmetic engine that runs both ML-KEM and ML-DSA — and how two different prime moduli share one piece of silicon.</p>
+          <span class="readmore">Read the post <span class="arrow">→</span></span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- BLOG POST: unified-core -->
+  <section id="post-unified-core" style="display:none">
+    <div class="article">
+      <span class="back-link" data-blogback>← All posts</span>
+      <div class="eyebrow">Post-Quantum Cryptography</div>
+      <h1>One Datapath, Two Lattices: Inside the Unified Arithmetic Core</h1>
+      <div class="meta">
+        <span><b>Mario Keh</b></span>
+        <span>December 7, 2026</span>
+        <span>~6 min read</span>
+      </div>
+
+      <p>When NIST finalized its first post-quantum standards, two algorithms landed at the center of nearly every migration plan: <strong>ML-KEM</strong> (FIPS 203) for key establishment and <strong>ML-DSA</strong> (FIPS 204) for digital signatures. Most real systems need both — you establish a shared key <em>and</em> you authenticate who you're talking to. So if you're putting post-quantum cryptography into hardware, you're almost always putting both schemes into hardware.</p>
+
+      <p>The obvious way to do that is to build two engines. ML-KEM gets its block, ML-DSA gets its block, and they sit side by side on the die. It works. It's also wasteful — and on a cost-sensitive embedded target, waste is the thing that kills you. The question that started this project was simple: <em>how much of this hardware actually has to be duplicated?</em></p>
+
+      <h3>Two schemes that are secretly cousins</h3>
+
+      <p>ML-KEM and ML-DSA look different on paper, but underneath they're built from the same mathematics. Both are lattice schemes that live in polynomial rings. Both lean on the Number-Theoretic Transform (NTT) to multiply those polynomials quickly. Both pull their randomness and hashing from the same place — Keccak, the FIPS 202 sponge behind SHA-3 and SHAKE. The expensive, hard-to-get-right machinery is remarkably similar.</p>
+
+      <p>The catch is the arithmetic. The two schemes work over <em>different prime moduli</em>. ML-KEM reduces everything modulo <code>q = 3329</code>, a tidy 12-bit prime. ML-DSA works modulo <code>q = 8380417</code>, a 23-bit prime. Different primes mean different reduction constants, different NTT twiddle factors, different datapath widths. That's exactly the difference most designs respond to by building two of everything.</p>
+
+      <div class="callout">Two schemes, two moduli, one datapath. The arithmetic is the hard part — and it turns out it's almost entirely shareable.</div>
+
+      <h3>The unified idea</h3>
+
+      <p>Instead of two arithmetic pipelines, the core carries one: a <strong>dual-modulus arithmetic datapath</strong>. At its heart is a single Montgomery reduction unit — a single-REDC design — parameterized to handle either prime. The NTT butterfly network is reused across both schemes. The Keccak permutation engine is shared outright, feeding the sampling and hashing both algorithms depend on. Which scheme is running selects constants and schedules the operations; it does not swap in a second copy of the silicon.</p>
+
+      <p>Conceptually, the top of the design looks like this:</p>
+
+      <div class="code-card">
+        <div class="code-head">
+          <span class="dot" style="background:#ff5f57"></span>
+          <span class="dot" style="background:#febc2e"></span>
+          <span class="dot" style="background:#28c840"></span>
+          <span>unified_core.sv</span>
+        </div>
+        <div class="code-body">
+          <div><span class="c">// one reducer, two primes</span></div>
+          <div><span class="k">localparam</span> Q_KEM = <span class="n">3329</span>;      <span class="c">// ML-KEM  · FIPS 203</span></div>
+          <div><span class="k">localparam</span> Q_DSA = <span class="n">8380417</span>;   <span class="c">// ML-DSA  · FIPS 204</span></div>
+          <div>&nbsp;</div>
+          <div>montgomery_redc #(.Q(scheme ? Q_DSA : Q_KEM))</div>
+          <div>&nbsp;&nbsp;<span class="s">reducer</span> ( .a(a), .b(b), .r(prod) );</div>
+          <div>&nbsp;</div>
+          <div>shared_keccak <span class="s">sponge</span> ( ... ); <span class="c">// SHAKE for both</span></div>
+        </div>
+      </div>
+
+      <p>The payoff is that the thing you spend the most area and the most verification effort on — the modular arithmetic and the Keccak core — gets built, hardened, and certified <em>once</em>.</p>
+
+      <h3>Why it matters</h3>
+
+      <p>Sharing the datapath does three useful things at the same time. It shrinks the footprint, so the whole accelerator fits comfortably on a modest Artix-7 (the Arty A7-100T) rather than demanding a larger, pricier part. It collapses the verification surface, because there's one arithmetic core to prove correct instead of two. And it gives you a single, smaller target to put through side-channel hardening and, eventually, certification — which is where most of the real cost lives in a product with a decade-long service life.</p>
+
+      <h3>Where it stands</h3>
+
+      <p>This isn't a paper design. The core has reached timing closure at <strong>100 MHz</strong> on the Arty A7-100T, driven through an <strong>AXI4-Stream</strong> host interface, with an AXIS-UART bridge added so it can be exercised directly on the physical board. The golden RTL build keeps the NIST security level selectable at compile time, and validation runs against NIST's ACVP test vectors with byte-exact simulation. Side-channel work is underway now — constant-time control flow first, with first-order masking built as a separate option on top.</p>
+
+      <p>Part of what made a one-person shop able to move this fast is the design methodology itself: an AI-assisted co-design loop that we lean on for RTL exploration and verification. That's a story for its own post.</p>
+
+      <p>The work is being written up as <em>"Unified Dual-Modulus Arithmetic Datapath for ML-KEM and ML-DSA,"</em> and the project lives at <a href="https://github.com/kehmario/UnifiedPQC">github.com/kehmario/UnifiedPQC</a>. If you're working on post-quantum migration in a constrained or regulated system — or you'd like to talk about licensing the core — <span class="back-link" data-route="contact" style="margin:0;display:inline;color:var(--accent)">get in touch</span>.</p>
+
+      <div class="post-tags">
+        <span class="pill">ML-KEM</span>
+        <span class="pill">ML-DSA</span>
+        <span class="pill">FPGA</span>
+        <span class="pill">NTT</span>
+        <span class="pill">Montgomery Reduction</span>
+        <span class="pill">Keccak</span>
+      </div>
+    </div>
+  </section>
+</div>
+
 <!-- ================= SERVICES ================= -->
 <div class="view" id="services">
   <section>
     <div class="eyebrow">Engagement Models</div>
-    <h2>Three ways to work with K-Fam.</h2>
+    <h2>Four ways to work with K-Fam.</h2>
     <p class="lead">Structured for teams that need deep embedded expertise without a full-time hire — or a defensible cryptographic IP block they can license.</p>
-    <div class="cards">
+    <div class="cards cards-4">
       <div class="card">
         <span class="tag">Tier 01 · Retainer</span>
         <h3>Fractional Hardware & Embedded</h3>
@@ -359,30 +483,20 @@
           <li>Integration support included</li>
         </ul>
       </div>
+      <div class="card">
+        <span class="tag">Tier 04 · Turnkey Infrastructure</span>
+        <h3>Air-Gapped Private AI Systems</h3>
+        <p>Deploy isolated, on-premise large language models for patent law, medical, and regulated engineering teams — delivering cited document intelligence with zero cloud exposure.</p>
+        <ul>
+          <li>100% offline inference (Qwen / Llama 120B-class models)</li>
+          <li>Cited RAG search over internal PDFs, filings &amp; SOPs</li>
+          <li>Isolated local inference (HIPAA &amp; privilege workflows)</li>
+          <li>Turnkey deployment + managed maintenance</li>
+        </ul>
+        <a href="mailto:kehmario@kfambiz.io?subject=Private%20AI%20Demo%20Access%20Request&body=Hi%20Mario%2C%0A%0AI%27d%20like%20to%20request%20a%20temporary%20access%20PIN%20for%20the%20K-Fam%20Air-Gapped%20Private%20AI%20demo.%0A%0AOrganization%3A%20%0APrimary%20Use%20Case%20(Patent%20%2F%20Medical%20%2F%20Other)%3A%20" class="btn btn-primary" style="margin-top:18px;font-size:13.5px;padding:10px 18px">Request Live Demo PIN →</a>
+      </div>
     </div>
   </section>
-  <!-- Tier 04 · Air-Gapped Private AI Systems -->
-<div class="card">
-  <span class="tier-label">Tier 04 · Turnkey Infrastructure</span>
-  <h3>Air-Gapped Private AI Systems</h3>
-  <p>
-    Deploy isolated, on-premise large language models for patent law, medical, 
-    and regulated engineering teams—delivering cited document intelligence 
-    with zero cloud exposure.
-  </p>
-  <ul>
-    <li>100% offline inference (Qwen / Llama 120B-class models)</li>
-    <li>Cited RAG search over internal PDFs, filings &amp; SOPs</li>
-    <li>Isolated local inference architecture (designed for HIPAA &amp; privilege workflows)</li>
-    <li>Turnkey deployment + managed model maintenance</li>
-  </ul>
-  <div class="cta-group" style="margin-top: 1.25rem;">
-    <a href="mailto:kehmario@kfambiz.io?subject=Private%20AI%20Demo%20Access%20Request&body=Hi%20Mario%2C%0A%0AI%27d%20like%20to%20request%20a%20temporary%20access%20PIN%20for%20the%20K-Fam%20Air-Gapped%20Private%20AI%20demo.%0A%0AOrganization%3A%20%0APrimary%20Use%20Case%20(Patent%20%2F%20Medical%20%2F%20Other)%3A%20" 
-       class="btn-primary">
-      Request Live Demo PIN →
-    </a>
-  </div>
-</div>
 
   <section style="padding-top:10px">
     <div class="sbir-hero">
@@ -399,13 +513,13 @@
     <div class="sbir-hero">
       <div class="badge">◆ SBIR / STTR · TECHNICAL PROPOSAL</div>
       <h1 style="font-size:clamp(28px,4.4vw,46px)">Unified Dual-Modulus PQC Accelerator</h1>
-      <p class="lead" style="margin-top:18px">A single reconfigurable FPGA datapath that performs both NIST post-quantum key encapsulation (ML-KEM) and digital signatures (ML-DSA) — parametric across all three security levels, with a hardware-native Ethernet host interface.</p>
+      <p class="lead" style="margin-top:18px">A single reconfigurable FPGA datapath that performs both NIST post-quantum key encapsulation (ML-KEM) and digital signatures (ML-DSA) — parametric across all three security levels, with an AXI4-Stream host interface.</p>
       <div class="pill-row">
         <span class="pill">FIPS 203 · ML-KEM</span>
         <span class="pill">FIPS 204 · ML-DSA</span>
         <span class="pill">FIPS 202 · Keccak/SHAKE</span>
         <span class="pill">Arty A7-100T</span>
-        <span class="pill">AXI4-Stream over Ethernet</span>
+        <span class="pill">AXI4-Stream host interface</span>
       </div>
     </div>
 
@@ -435,7 +549,7 @@
           <tr><td>Hashing</td><td>FIPS 202 Keccak / SHAKE, shared permutation engine</td></tr>
           <tr><td>Security levels</td><td>Parametric: ML-KEM 512/768/1024, ML-DSA 44/65/87 (compile-time select)</td></tr>
           <tr><td>Clock</td><td>Timing closure achieved at 100 MHz</td></tr>
-          <tr><td>Host interface</td><td>Ethernet AXI4-Stream (no UART bottleneck)</td></tr>
+          <tr><td>Host interface</td><td>AXI4-Stream, with an AXIS-UART bridge for bench verification</td></tr>
           <tr><td>Validation</td><td>NIST ACVP conformance; byte-exact simulation; constant-cycle Decaps</td></tr>
           <tr><td>Compliance posture</td><td>FPGA is standalone FIPS 203/204 compliant; host only commands it</td></tr>
         </table>
@@ -444,7 +558,7 @@
       <div class="prop full">
         <h3 style="margin-bottom:8px"><span class="n">◆</span> Proposed Development Roadmap</h3>
         <div class="timeline">
-          <div class="tl"><div class="ph">PHASE I</div><div class="d"><h4>Feasibility & Hardening</h4><p>Harden the parametric core, complete full FIPS 203/204 conformance across all NIST levels, and demonstrate the standalone FPGA compliance boundary with a host-over-Ethernet reference design.</p></div></div>
+          <div class="tl"><div class="ph">PHASE I</div><div class="d"><h4>Feasibility & Hardening</h4><p>Harden the parametric core, complete full FIPS 203/204 conformance across all NIST levels, and demonstrate the standalone FPGA compliance boundary with a host reference design over the AXI4-Stream interface.</p></div></div>
           <div class="tl"><div class="ph">PHASE II</div><div class="d"><h4>Productization & Integration</h4><p>Port to production-grade FPGA/SoC targets, add formal side-channel evaluation, and package the core as a licensable, integration-ready IP block with a documented verification bundle.</p></div></div>
           <div class="tl"><div class="ph">PHASE III</div><div class="d"><h4>Commercialization</h4><p>Transition the validated core into defense, medical, and industrial platforms through IP licensing and integration support — K-Fam's Tier 03 engagement model.</p></div></div>
         </div>
@@ -565,6 +679,7 @@
       K-Fam LLC
     </div>
     <div class="fl">
+      <a data-route="blog">Blog</a>
       <a data-route="services">Services</a>
       <a data-route="sbir">SBIR</a>
       <a data-route="about">About</a>
@@ -575,15 +690,34 @@
 </footer>
 
 <script>
-  const views = ['home','services','sbir','about','contact'];
+  const views = ['home','blog','services','sbir','about','contact'];
   function show(route){
     if(!views.includes(route)) route='home';
     views.forEach(v=>document.getElementById(v).classList.toggle('active', v===route));
     document.querySelectorAll('.nav-links a').forEach(a=>a.classList.toggle('active', a.dataset.route===route));
     document.getElementById('navlinks').classList.remove('open');
+    if(route==='blog') showBlogIndex();
     window.scrollTo({top:0,behavior:'instant'});
   }
+
+  // Blog sub-navigation (index <-> post) within the blog view
+  function showBlogIndex(){
+    document.getElementById('blog-index').style.display='';
+    document.querySelectorAll('#blog [id^="post-"]').forEach(s=>s.style.display='none');
+  }
+  function showPost(id){
+    document.getElementById('blog-index').style.display='none';
+    document.querySelectorAll('#blog [id^="post-"]').forEach(s=>s.style.display='none');
+    const el=document.getElementById('post-'+id);
+    if(el) el.style.display='';
+    window.scrollTo({top:0,behavior:'instant'});
+  }
+
   document.addEventListener('click', e=>{
+    const post = e.target.closest('[data-post]');
+    if(post){ e.preventDefault(); showPost(post.dataset.post); return; }
+    const back = e.target.closest('[data-blogback]');
+    if(back){ e.preventDefault(); showBlogIndex(); window.scrollTo({top:0,behavior:'instant'}); return; }
     const a = e.target.closest('[data-route]');
     if(a){ e.preventDefault(); const r=a.dataset.route; if(location.hash!=='#'+r){location.hash=r;} else {show(r);} }
   });
